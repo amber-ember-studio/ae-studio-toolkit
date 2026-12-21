@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AE-studio toolkit</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-root="./">
+  <!-- Compact Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="sidebar-toggle" class="icon-btn mobile-only" aria-label="Toggle navigation" title="Toggle sidebar">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a href="index.html" class="brand">
+        <span class="brand-badge">AE</span>
+        <span class="brand-title">AE-studio toolkit</span>
+      </a>
+    </div>
+
+    <div class="topbar-right">
+      <button id="settings-btn" class="icon-btn" type="button" aria-label="Open settings" title="Settings">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Desktop App Shell -->
+  <div class="app-shell">
+    <!-- Fixed Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <div class="nav-group">
+          <div class="nav-group-label">Workspace</div>
+          <a href="index.html" class="nav-item active">
+            <svg class="nav-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Studio</span>
+          </a>
+        </div>
+
+        <div class="nav-group" id="sidebar-tools-group">
+          <div class="nav-group-label">All Tools</div>
+          <div id="sidebar-tools-list"></div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>Local-only • No uploads</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <div class="workspace-header">
+        <div>
+          <h1 class="page-title">Studio</h1>
+          <p class="page-description">Browser-based utilities that process files directly on your device.</p>
+        </div>
+      </div>
+
+      <!-- Recently Used -->
+      <section class="launcher-section" id="recent-section" aria-label="Recently used tools">
+        <div class="launcher-section-header">
+          <h2 class="launcher-section-title">Recently Used</h2>
+          <span class="launcher-section-meta" id="recent-meta"></span>
+        </div>
+        <div class="tool-grid" id="recent-grid"></div>
+        <p class="launcher-empty" id="recent-empty" hidden>
+          No recently used tools yet. Double-click a tool below to open it.
+        </p>
+      </section>
+
+      <!-- All Tools (Square Grid) -->
+      <section class="launcher-section" id="all-tools-section" aria-label="All tools">
+        <div class="launcher-section-header">
+          <h2 class="launcher-section-title">All Tools</h2>
+          <span class="launcher-section-meta">Double-click to open</span>
+        </div>
+        <div class="tool-grid" id="all-tools-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

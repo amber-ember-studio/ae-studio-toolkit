@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AE Pixl — AE-studio toolkit</title>
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body data-root="../../" data-tool-id="pixl">
+  <!-- Compact Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="sidebar-toggle" class="icon-btn mobile-only" aria-label="Toggle navigation" title="Toggle sidebar">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a href="../../index.html" class="brand">
+        <span class="brand-badge">AE</span>
+        <span class="brand-title">AE-studio toolkit</span>
+      </a>
+    </div>
+
+    <!-- Settings button is injected automatically by app.js -->
+    <div class="topbar-right"></div>
+  </header>
+
+  <!-- Desktop App Shell -->
+  <div class="app-shell">
+    <!-- Fixed Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <div class="nav-group">
+          <div class="nav-group-label">Workspace</div>
+          <a href="../../index.html" class="nav-item">
+            <svg class="nav-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Studio</span>
+          </a>
+        </div>
+
+        <div class="nav-group" id="sidebar-tools-group">
+          <div class="nav-group-label">All Tools</div>
+          <div id="sidebar-tools-list"></div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>Local-only • No uploads</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <div class="workspace-header">
+        <div>
+          <h1 class="page-title">AE Pixl</h1>
+          <p class="page-description">Pixelate images with square or rectangular cells, draw a custom vector pixel shape, and export as SVG or raster.</p>
+        </div>
+      </div>
+
+      <div class="tool-layout">
+        <!-- Left: Preview Stage -->
+        <section class="panel tool-stage" aria-label="AE Pixl preview workspace">
+          <div class="panel-header">
+            <h2 class="panel-title">Preview</h2>
+            <button id="px-clear-btn" class="btn btn-compact" type="button" hidden>Clear</button>
+          </div>
+
+          <div class="stage-body">
+            <!-- Empty Dropzone -->
+            <div id="px-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Select or drop an image file">
+              <input id="px-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" hidden />
+              <svg class="dropzone-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="6" height="6"></rect>
+                <rect x="15" y="3" width="6" height="6"></rect>
+                <rect x="3" y="15" width="6" height="6"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+                <rect x="15" y="15" width="6" height="6"></rect>
+              </svg>
+              <p class="dropzone-title">Drop an image here or click to browse</p>
+              <p class="dropzone-hint">Supports PNG, JPEG, WebP, GIF, and BMP — processed locally</p>
+            </div>
+
+            <!-- Live Canvas Preview (shown once a file is loaded) -->
+            <div id="px-workspace-area" class="px-workspace-area" hidden>
+              <div class="px-canvas-wrap">
+                <canvas id="px-canvas" aria-label="Pixelated image preview"></canvas>
+              </div>
+
+              <div class="info-bar">
+                <div class="info-item">
+                  <span class="info-label">File</span>
+                  <span id="px-file-name" class="info-value">—</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Original</span>
+                  <span id="px-orig-dims" class="info-value">—</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Grid</span>
+                  <span id="px-grid-dims" class="info-value">—</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Shapes</span>
+                  <span id="px-shape-count" class="info-value">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: Pixl Controls Panel -->
+        <aside class="panel tool-inspector" aria-label="Pixelation and shape settings">
+          <div class="panel-header">
+            <h2 class="panel-title">Pixl Settings</h2>
+          </div>
+
+          <div class="inspector-body">
+            <!-- Pixel Cell Dimensions -->
+            <div class="field-group">
+              <span class="field-label">Pixel Size (px)</span>
+              <div class="rz-dims-grid">
+                <div class="field-group">
+                  <label for="px-cell-w" class="field-label">Width</label>
+                  <input id="px-cell-w" class="text-input" type="number" min="2" max="500" step="1" value="24" />
+                </div>
+                <div class="field-group">
+                  <label for="px-cell-h" class="field-label">Height</label>
+                  <input id="px-cell-h" class="text-input" type="number" min="2" max="500" step="1" value="24" />
+                </div>
+              </div>
+              <label class="rz-inline-check" for="px-lock-square">
+                <input id="px-lock-square" class="check-input" type="checkbox" checked />
+                <span>Keep square (uncheck for rectangles)</span>
+              </label>
+            </div>
+
+            <!-- Cell Spacing / Gap -->
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="px-gap" class="field-label">Cell Gap</label>
+                <span id="px-gap-value" class="field-readout">0%</span>
+              </div>
+              <input id="px-gap" class="range-control" type="range" min="0" max="40" step="1" value="0" />
+            </div>
+
+            <div class="inspector-divider"></div>
+
+            <!-- Custom Pixel Shape Card -->
+            <div class="field-group">
+              <span class="field-label">Pixel Shape</span>
+              <div class="px-shape-card">
+                <canvas id="px-shape-thumb" class="px-shape-thumb" width="52" height="52" aria-label="Current pixel shape preview"></canvas>
+                <div class="px-shape-meta">
+                  <span id="px-shape-label" class="px-shape-label">Square (default)</span>
+                  <div class="px-shape-actions">
+                    <button id="px-open-editor-btn" class="btn btn-compact" type="button">Edit Shape</button>
+                    <button id="px-reset-shape-btn" class="btn btn-compact" type="button">Reset</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Shape Render Style -->
+            <div class="field-group">
+              <label for="px-render-mode" class="field-label">Shape Style</label>
+              <select id="px-render-mode" class="select-control full-width">
+                <option value="fill">Fill</option>
+                <option value="stroke">Stroke (outline)</option>
+                <option value="both">Fill + Stroke</option>
+              </select>
+            </div>
+
+            <div class="field-group" id="px-stroke-group" hidden>
+              <div class="field-label-row">
+                <label for="px-stroke-width" class="field-label">Stroke Width</label>
+                <span id="px-stroke-width-value" class="field-readout">10%</span>
+              </div>
+              <input id="px-stroke-width" class="range-control" type="range" min="2" max="30" step="1" value="10" />
+            </div>
+
+            <!-- Background -->
+            <div class="field-group">
+              <span class="field-label">Background</span>
+              <label id="px-bg-transparent-wrap" class="rz-inline-check" for="px-bg-transparent">
+                <input id="px-bg-transparent" class="check-input" type="checkbox" checked />
+                <span>Transparent background</span>
+              </label>
+              <div id="px-bg-color-row" class="color-row" hidden>
+                <input id="px-bg-color" class="color-input" type="color" value="#141414" />
+                <span id="px-bg-hex" class="field-readout">#141414</span>
+              </div>
+            </div>
+
+            <div class="inspector-divider"></div>
+
+            <!-- Export Settings -->
+            <div class="field-group">
+              <label for="px-format" class="field-label">Export Format</label>
+              <select id="px-format" class="select-control full-width">
+                <option value="image/svg+xml">SVG (.svg — Vector)</option>
+                <option value="image/png">PNG (.png)</option>
+                <option value="image/webp">WebP (.webp)</option>
+                <option value="image/jpeg">JPEG (.jpg)</option>
+              </select>
+            </div>
+
+            <div class="field-group" id="px-scale-group" hidden>
+              <label for="px-export-scale" class="field-label">Raster Scale</label>
+              <select id="px-export-scale" class="select-control full-width">
+                <option value="1">1× (original dimensions)</option>
+                <option value="2">2× (sharper curves)</option>
+                <option value="4">4× (high resolution)</option>
+              </select>
+            </div>
+
+            <div class="field-group" id="px-quality-group" hidden>
+              <div class="field-label-row">
+                <label for="px-quality" class="field-label">Quality</label>
+                <span id="px-quality-value" class="field-readout">92%</span>
+              </div>
+              <input id="px-quality" class="range-control" type="range" min="10" max="100" step="1" value="92" />
+            </div>
+
+            <button id="px-download-btn" class="btn btn-primary full-width" type="button" disabled>
+              Download SVG
+            </button>
+            <p id="px-status" class="status-text" role="status" aria-live="polite"></p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- Custom Pixel Shape Drawing Window -->
+  <div id="px-editor-modal" class="modal-backdrop" hidden>
+    <div class="modal-dialog px-editor-dialog" role="dialog" aria-modal="true" aria-labelledby="px-editor-title">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title" id="px-editor-title">Edit Pixel Shape</h2>
+        </div>
+        <button id="px-editor-close-btn" class="icon-btn" type="button" aria-label="Close shape editor" title="Close">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="px-editor-body">
+        <!-- Toolbar -->
+        <div class="px-ed-toolbar">
+          <div class="px-ed-tools" role="group" aria-label="Drawing tools">
+            <button id="px-tool-pen" class="px-ed-btn active" type="button" title="Pen Tool (P)">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                <circle cx="11" cy="11" r="1.5"></circle>
+              </svg>
+              <span>Pen</span>
+            </button>
+            <button id="px-tool-pencil" class="px-ed-btn" type="button" title="Pencil Tool (N)">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
+              </svg>
+              <span>Pencil</span>
+            </button>
+            <button id="px-tool-select" class="px-ed-btn" type="button" title="Direct Select / Edit Nodes (A)">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4l7 16 2.5-6.5L20 11 4 4z"></path>
+              </svg>
+              <span>Nodes</span>
+            </button>
+          </div>
+
+          <div class="px-ed-actions">
+            <button id="px-ed-close-path" class="btn btn-compact" type="button" title="Close current path (Enter)">Close Path</button>
+            <button id="px-ed-undo" class="btn btn-compact" type="button" title="Undo (Ctrl+Z)">Undo</button>
+            <button id="px-ed-redo" class="btn btn-compact" type="button" title="Redo (Ctrl+Shift+Z)">Redo</button>
+            <button id="px-ed-clear" class="btn btn-compact" type="button">Clear</button>
+          </div>
+        </div>
+
+        <!-- Secondary Row: Presets + Options -->
+        <div class="px-ed-subbar">
+          <div class="rz-chip-row" id="px-ed-presets" role="group" aria-label="Starter shapes">
+            <button type="button" class="rz-chip" data-preset="square">Square</button>
+            <button type="button" class="rz-chip" data-preset="circle">Circle</button>
+            <button type="button" class="rz-chip" data-preset="rounded">Rounded</button>
+            <button type="button" class="rz-chip" data-preset="diamond">Diamond</button>
+            <button type="button" class="rz-chip" data-preset="triangle">Triangle</button>
+            <button type="button" class="rz-chip" data-preset="star">Star</button>
+          </div>
+
+          <div class="px-ed-toggles">
+            <label class="rz-inline-check" for="px-ed-snap">
+              <input id="px-ed-snap" class="check-input" type="checkbox" />
+              <span>Snap</span>
+            </label>
+            <label class="rz-inline-check" id="px-ed-autoclose-wrap" for="px-ed-autoclose">
+              <input id="px-ed-autoclose" class="check-input" type="checkbox" checked />
+              <span>Auto-close Pencil</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Drawing Area + Mini Tiled Preview -->
+        <div class="px-ed-main">
+          <div class="px-ed-board-wrap">
+            <canvas id="px-ed-canvas" class="px-ed-canvas" aria-label="Custom pixel shape drawing canvas"></canvas>
+            <p id="px-ed-hint" class="field-hint"></p>
+          </div>
+
+          <div class="px-ed-side">
+            <span class="field-label">Tiled Preview</span>
+            <div class="px-ed-tile-wrap">
+              <canvas id="px-ed-tile-preview" width="144" height="108" aria-label="Repeating tile preview"></canvas>
+            </div>
+            <span id="px-ed-dims-info" class="field-hint"></span>
+            <span id="px-ed-path-info" class="field-hint"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer px-ed-footer">
+        <span class="field-hint">P: Pen · N: Pencil · A: Nodes · Del: Delete node</span>
+        <div class="px-ed-footer-btns">
+          <button id="px-ed-cancel-btn" class="btn" type="button">Cancel</button>
+          <button id="px-ed-apply-btn" class="btn btn-primary" type="button">Apply Shape</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../app.js"></script>
+  <script src="pixl.js"></script>
+</body>
+</html>

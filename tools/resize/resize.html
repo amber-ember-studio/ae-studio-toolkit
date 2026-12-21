@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AE Resize — AE-studio toolkit</title>
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body data-root="../../" data-tool-id="resize">
+  <!-- Compact Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="sidebar-toggle" class="icon-btn mobile-only" aria-label="Toggle navigation" title="Toggle sidebar">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a href="../../index.html" class="brand">
+        <span class="brand-badge">AE</span>
+        <span class="brand-title">AE-studio toolkit</span>
+      </a>
+    </div>
+
+    <!-- Settings button is injected automatically by app.js -->
+    <div class="topbar-right"></div>
+  </header>
+
+  <!-- Desktop App Shell -->
+  <div class="app-shell">
+    <!-- Fixed Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <div class="nav-group">
+          <div class="nav-group-label">Workspace</div>
+          <a href="../../index.html" class="nav-item">
+            <svg class="nav-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Studio</span>
+          </a>
+        </div>
+
+        <div class="nav-group" id="sidebar-tools-group">
+          <div class="nav-group-label">All Tools</div>
+          <div id="sidebar-tools-list"></div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>Local-only • No uploads</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <div class="workspace-header">
+        <div>
+          <h1 class="page-title">AE Resize</h1>
+          <p class="page-description">Crop aspect ratios, resize to exact pixels or percentages, and compress to a target file size.</p>
+        </div>
+      </div>
+
+      <div class="tool-layout">
+        <!-- Left: Crop & Preview Stage -->
+        <section class="panel tool-stage" aria-label="Crop and resize workspace">
+          <div class="panel-header">
+            <h2 class="panel-title">Crop &amp; Preview</h2>
+            <button id="rz-clear-btn" class="btn btn-compact" type="button" hidden>Clear</button>
+          </div>
+
+          <div class="stage-body">
+            <!-- Empty Dropzone -->
+            <div id="rz-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Select or drop an image file">
+              <input id="rz-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" hidden />
+              <svg class="dropzone-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2v14a2 2 0 0 0 2 2h14"></path>
+                <path d="M18 22V8a2 2 0 0 0-2-2H2"></path>
+              </svg>
+              <p class="dropzone-title">Drop an image here or click to browse</p>
+              <p class="dropzone-hint">Supports PNG, JPEG, WebP, GIF, and BMP — processed locally</p>
+            </div>
+
+            <!-- Interactive Crop Area (shown once a file is loaded) -->
+            <div id="rz-workspace-area" class="rz-workspace-area" hidden>
+              <div class="rz-toolbar">
+                <div class="rz-chip-row" id="rz-ratio-group" role="group" aria-label="Aspect ratio presets">
+                  <button type="button" class="rz-chip active" data-ratio="original">Original</button>
+                  <button type="button" class="rz-chip" data-ratio="free">Free</button>
+                  <button type="button" class="rz-chip" data-ratio="1:1">1:1</button>
+                  <button type="button" class="rz-chip" data-ratio="4:3">4:3</button>
+                  <button type="button" class="rz-chip" data-ratio="16:9">16:9</button>
+                  <button type="button" class="rz-chip" data-ratio="9:16">9:16</button>
+                  <button type="button" class="rz-chip" data-ratio="3:2">3:2</button>
+                  <button type="button" class="rz-chip" data-ratio="2:3">2:3</button>
+                </div>
+                <button id="rz-reset-crop-btn" class="btn btn-compact" type="button">Reset Crop</button>
+              </div>
+
+              <div class="rz-stage-wrap">
+                <div id="rz-crop-frame" class="rz-crop-frame">
+                  <img id="rz-preview-img" alt="Selected image for cropping" draggable="false" />
+                  <div id="rz-crop-box" class="rz-crop-box" aria-label="Crop selection area">
+                    <span class="rz-grid-line rz-grid-v1" aria-hidden="true"></span>
+                    <span class="rz-grid-line rz-grid-v2" aria-hidden="true"></span>
+                    <span class="rz-grid-line rz-grid-h1" aria-hidden="true"></span>
+                    <span class="rz-grid-line rz-grid-h2" aria-hidden="true"></span>
+                    <span class="rz-handle rz-handle-nw" data-handle="nw" aria-hidden="true"></span>
+                    <span class="rz-handle rz-handle-ne" data-handle="ne" aria-hidden="true"></span>
+                    <span class="rz-handle rz-handle-sw" data-handle="sw" aria-hidden="true"></span>
+                    <span class="rz-handle rz-handle-se" data-handle="se" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="field-hint">Drag inside the frame to reposition or drag any corner to adjust the crop.</p>
+
+              <div class="info-bar">
+                <div class="info-item">
+                  <span class="info-label">File</span>
+                  <span id="rz-file-name" class="info-value">—</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Original</span>
+                  <span id="rz-orig-dims" class="info-value">—</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Crop Region</span>
+                  <span id="rz-crop-dims" class="info-value">—</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Original Size</span>
+                  <span id="rz-orig-size" class="info-value">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: Resize & Export Panel -->
+        <aside class="panel tool-inspector" aria-label="Resize and compression settings">
+          <div class="panel-header">
+            <h2 class="panel-title">Resize &amp; Export</h2>
+          </div>
+
+          <div class="inspector-body">
+            <!-- Size Mode Switch -->
+            <div class="field-group">
+              <span class="field-label">Resize Mode</span>
+              <div class="rz-segmented" role="tablist" aria-label="Resize mode">
+                <button id="rz-mode-pixels-btn" class="rz-seg-btn active" type="button" role="tab" aria-selected="true">Pixels (W × H)</button>
+                <button id="rz-mode-scale-btn" class="rz-seg-btn" type="button" role="tab" aria-selected="false">Scale (%)</button>
+              </div>
+            </div>
+
+            <!-- Exact Pixel Dimensions Mode -->
+            <div id="rz-pixels-group" class="field-group">
+              <div class="rz-dims-grid">
+                <div class="field-group">
+                  <label for="rz-width" class="field-label">Width (px)</label>
+                  <input id="rz-width" class="text-input" type="number" min="1" max="12000" step="1" placeholder="Width" />
+                </div>
+                <div class="field-group">
+                  <label for="rz-height" class="field-label">Height (px)</label>
+                  <input id="rz-height" class="text-input" type="number" min="1" max="12000" step="1" placeholder="Height" />
+                </div>
+              </div>
+
+              <div class="rz-inline-controls">
+                <label class="rz-inline-check" for="rz-lock-ratio">
+                  <input id="rz-lock-ratio" class="check-input" type="checkbox" checked />
+                  <span>Lock aspect ratio</span>
+                </label>
+                <button id="rz-use-crop-btn" class="btn btn-compact" type="button" disabled>Use crop size</button>
+              </div>
+            </div>
+
+            <!-- Fit mode when aspect ratio is unlocked -->
+            <div id="rz-fit-group" class="field-group" hidden>
+              <label for="rz-fit-mode" class="field-label">Fit to exact W × H</label>
+              <select id="rz-fit-mode" class="select-control full-width">
+                <option value="cover">Cover (fill &amp; center-crop)</option>
+                <option value="contain">Contain (fit inside &amp; pad)</option>
+                <option value="stretch">Stretch to exact size</option>
+              </select>
+              <p class="field-hint">Used when Width × Height ratio differs from your crop.</p>
+            </div>
+
+            <!-- Scale % Mode -->
+            <div id="rz-scale-group" class="field-group" hidden>
+              <div class="field-label-row">
+                <label for="rz-scale-range" class="field-label">Scale</label>
+                <span id="rz-scale-value" class="field-readout">100%</span>
+              </div>
+              <input id="rz-scale-range" class="range-control" type="range" min="10" max="400" step="5" value="100" />
+              <div class="rz-chip-row" id="rz-scale-presets" role="group" aria-label="Scale presets">
+                <button type="button" class="rz-chip" data-scale="25">25%</button>
+                <button type="button" class="rz-chip" data-scale="50">50%</button>
+                <button type="button" class="rz-chip" data-scale="75">75%</button>
+                <button type="button" class="rz-chip active" data-scale="100">100%</button>
+                <button type="button" class="rz-chip" data-scale="200">200%</button>
+              </div>
+            </div>
+
+            <div class="inspector-divider"></div>
+
+            <!-- Format -->
+            <div class="field-group">
+              <label for="rz-format" class="field-label">Output Format</label>
+              <select id="rz-format" class="select-control full-width">
+                <option value="original">Keep original (PNG/JPG/WebP)</option>
+                <option value="image/webp">WebP (.webp)</option>
+                <option value="image/jpeg">JPEG (.jpg)</option>
+                <option value="image/png">PNG (.png)</option>
+              </select>
+            </div>
+
+            <!-- Target File Size Compression -->
+            <div class="field-group">
+              <label class="rz-inline-check" for="rz-target-toggle">
+                <input id="rz-target-toggle" class="check-input" type="checkbox" />
+                <span class="field-label">Compress to target file size</span>
+              </label>
+
+              <div id="rz-target-group" class="rz-target-wrap" hidden>
+                <div class="rz-target-row">
+                  <input id="rz-target-value" class="text-input" type="number" min="5" step="1" value="500" aria-label="Target file size" />
+                  <select id="rz-target-unit" class="select-control" aria-label="File size unit">
+                    <option value="KB" selected>KB</option>
+                    <option value="MB">MB</option>
+                  </select>
+                </div>
+                <p id="rz-target-note" class="field-hint">Auto-adjusts quality while keeping your exact pixel dimensions.</p>
+              </div>
+            </div>
+
+            <!-- Manual Quality Slider -->
+            <div class="field-group" id="rz-quality-group">
+              <div class="field-label-row">
+                <label for="rz-quality" class="field-label">Quality</label>
+                <span id="rz-quality-value" class="field-readout">90%</span>
+              </div>
+              <input id="rz-quality" class="range-control" type="range" min="10" max="100" step="1" value="90" />
+            </div>
+
+            <!-- Background Fill (for JPEG or Contain padding) -->
+            <div class="field-group" id="rz-bg-group" hidden>
+              <label for="rz-bg-color" class="field-label">Background / Padding</label>
+              <label id="rz-bg-transparent-wrap" class="rz-inline-check" for="rz-bg-transparent" hidden>
+                <input id="rz-bg-transparent" class="check-input" type="checkbox" checked />
+                <span>Transparent padding</span>
+              </label>
+              <div id="rz-bg-color-row" class="color-row">
+                <input id="rz-bg-color" class="color-input" type="color" value="#ffffff" />
+                <span id="rz-bg-hex" class="field-readout">#FFFFFF</span>
+              </div>
+            </div>
+
+            <div class="inspector-divider"></div>
+
+            <!-- Output Summary -->
+            <div class="output-summary">
+              <div class="summary-row">
+                <span class="info-label">Output Dimensions</span>
+                <span id="rz-new-dims" class="info-value">—</span>
+              </div>
+              <div class="summary-row">
+                <span class="info-label">Output Size</span>
+                <span id="rz-new-size" class="info-value">—</span>
+              </div>
+              <div class="summary-row">
+                <span class="info-label">Change</span>
+                <span id="rz-size-diff" class="info-value">—</span>
+              </div>
+              <div class="summary-row" id="rz-used-quality-row" hidden>
+                <span class="info-label">Auto Quality</span>
+                <span id="rz-used-quality" class="info-value">—</span>
+              </div>
+            </div>
+
+            <button id="rz-download-btn" class="btn btn-primary full-width" type="button" disabled>
+              Download Resized Image
+            </button>
+            <p id="rz-status" class="status-text" role="status" aria-live="polite"></p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="../../app.js"></script>
+  <script src="resize.js"></script>
+</body>
+</html>

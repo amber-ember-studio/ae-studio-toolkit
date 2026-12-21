@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AE Morph — AE-studio toolkit</title>
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body>
+  <!-- Compact Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="sidebar-toggle" class="icon-btn mobile-only" aria-label="Toggle navigation" title="Toggle sidebar">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a href="../../index.html" class="brand">
+        <span class="brand-badge">AE</span>
+        <span class="brand-title">AE-studio toolkit</span>
+      </a>
+    </div>
+
+    <div class="topbar-right">
+      <label for="theme-select" class="theme-label">Theme</label>
+      <select id="theme-select" class="select-control" aria-label="Select theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="orange">AE Orange</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- Desktop App Shell -->
+  <div class="app-shell">
+    <!-- Fixed Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <div class="nav-group">
+          <div class="nav-group-label">Workspace</div>
+          <a href="../../index.html" class="nav-item">
+            <svg class="nav-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Studio</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Image Tools</div>
+          <a href="morph.html" class="nav-item active">
+            <svg class="nav-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <path d="M21 15l-5-5L5 21"></path>
+            </svg>
+            <span>AE Morph</span>
+          </a>
+          <a href="../tagsweep/tagsweep.html" class="nav-item">
+            <svg class="nav-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>AE TagSweep</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>Local-only • No uploads</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <div class="workspace-header">
+        <div>
+          <h1 class="page-title">AE Morph</h1>
+          <p class="page-description">Convert PNG, JPEG, and WebP images directly in your browser.</p>
+        </div>
+      </div>
+
+      <div class="tool-layout">
+        <!-- Left: Main Working Area -->
+        <section class="panel tool-stage" aria-label="Image workspace">
+          <div class="panel-header">
+            <h2 class="panel-title">Source Image</h2>
+            <button id="morph-clear-btn" class="btn btn-compact" type="button" hidden>Clear</button>
+          </div>
+
+          <div class="stage-body">
+            <!-- Empty Dropzone -->
+            <div id="morph-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Select or drop an image file">
+              <input id="morph-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" hidden />
+              <svg class="dropzone-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <p class="dropzone-title">Drop an image here or click to browse</p>
+              <p class="dropzone-hint">Supports PNG, JPEG, WebP, GIF, and BMP</p>
+            </div>
+
+            <!-- Image Preview (shown once a file is loaded) -->
+            <div id="morph-preview-area" class="preview-area" hidden>
+              <div class="preview-canvas-wrap">
+                <img id="morph-preview-img" alt="Selected image preview" />
+              </div>
+              <div class="info-bar">
+                <div class="info-item">
+                  <span class="info-label">File</span>
+                  <span id="morph-file-name" class="info-value">—</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Dimensions</span>
+                  <span id="morph-dimensions" class="info-value">—</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Original Size</span>
+                  <span id="morph-orig-size" class="info-value">—</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Type</span>
+                  <span id="morph-orig-type" class="info-value">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: Export Settings Panel -->
+        <aside class="panel tool-inspector" aria-label="Export settings">
+          <div class="panel-header">
+            <h2 class="panel-title">Export Settings</h2>
+          </div>
+
+          <div class="inspector-body">
+            <div class="field-group">
+              <label for="morph-format" class="field-label">Output Format</label>
+              <select id="morph-format" class="select-control full-width">
+                <option value="image/webp">WebP (.webp)</option>
+                <option value="image/png">PNG (.png)</option>
+                <option value="image/jpeg">JPEG (.jpg)</option>
+              </select>
+            </div>
+
+            <div class="field-group" id="morph-quality-group">
+              <div class="field-label-row">
+                <label for="morph-quality" class="field-label">Quality</label>
+                <span id="morph-quality-value" class="field-readout">90%</span>
+              </div>
+              <input id="morph-quality" class="range-control" type="range" min="10" max="100" step="1" value="90" />
+            </div>
+
+            <div class="field-group" id="morph-bg-group" hidden>
+              <label for="morph-bg-color" class="field-label">Background (for transparency)</label>
+              <div class="color-row">
+                <input id="morph-bg-color" class="color-input" type="color" value="#ffffff" />
+                <span id="morph-bg-hex" class="field-readout">#FFFFFF</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="morph-max-width" class="field-label">Max Width (px, optional)</label>
+              <input id="morph-max-width" class="text-input" type="number" min="1" placeholder="Keep original width" />
+              <p class="field-hint">Aspect ratio is kept automatically.</p>
+            </div>
+
+            <div class="inspector-divider"></div>
+
+            <div class="output-summary">
+              <div class="summary-row">
+                <span class="info-label">Output Size</span>
+                <span id="morph-new-size" class="info-value">—</span>
+              </div>
+              <div class="summary-row">
+                <span class="info-label">Change</span>
+                <span id="morph-size-diff" class="info-value">—</span>
+              </div>
+              <div class="summary-row">
+                <span class="info-label">Output Dimensions</span>
+                <span id="morph-new-dims" class="info-value">—</span>
+              </div>
+            </div>
+
+            <button id="morph-download-btn" class="btn btn-primary full-width" type="button" disabled>
+              Download Converted Image
+            </button>
+            <p id="morph-status" class="status-text" role="status" aria-live="polite"></p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="../../app.js"></script>
+  <script src="morph.js"></script>
+</body>
+</html>
+

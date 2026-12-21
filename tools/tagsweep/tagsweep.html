@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AE TagSweep — AE-studio toolkit</title>
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body>
+  <!-- Compact Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="sidebar-toggle" class="icon-btn mobile-only" aria-label="Toggle navigation" title="Toggle sidebar">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a href="../../index.html" class="brand">
+        <span class="brand-badge">AE</span>
+        <span class="brand-title">AE-studio toolkit</span>
+      </a>
+    </div>
+
+    <div class="topbar-right">
+      <label for="theme-select" class="theme-label">Theme</label>
+      <select id="theme-select" class="select-control" aria-label="Select theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="orange">AE Orange</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- Desktop App Shell -->
+  <div class="app-shell">
+    <!-- Fixed Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <div class="nav-group">
+          <div class="nav-group-label">Workspace</div>
+          <a href="../../index.html" class="nav-item">
+            <svg class="nav-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Studio</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Image Tools</div>
+          <a href="../morph/morph.html" class="nav-item">
+            <svg class="nav-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <path d="M21 15l-5-5L5 21"></path>
+            </svg>
+            <span>AE Morph</span>
+          </a>
+          <a href="tagsweep.html" class="nav-item active">
+            <svg class="nav-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>AE TagSweep</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>Local-only • No uploads</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <div class="workspace-header">
+        <div>
+          <h1 class="page-title">AE TagSweep</h1>
+          <p class="page-description">Inspect and remove AI-edit metadata tags from JPEG and PNG files without re-encoding image pixels.</p>
+        </div>
+      </div>
+
+      <div class="tool-layout">
+        <!-- Left: Main Working Area -->
+        <section class="panel tool-stage" aria-label="Metadata inspection workspace">
+          <div class="panel-header">
+            <h2 class="panel-title">File & Metadata</h2>
+            <button id="ts-clear-btn" class="btn btn-compact" type="button" hidden>Clear</button>
+          </div>
+
+          <div class="stage-body">
+            <!-- Empty Dropzone -->
+            <div id="ts-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Select or drop a JPEG or PNG file">
+              <input id="ts-file-input" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" hidden />
+              <svg class="dropzone-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+              </svg>
+              <p class="dropzone-title">Drop a JPEG or PNG here or click to browse</p>
+              <p class="dropzone-hint">Scanned locally in your browser — image data is never uploaded or re-encoded</p>
+            </div>
+
+            <!-- Inspection Results (shown once a file is loaded) -->
+            <div id="ts-result-area" class="ts-result-area" hidden>
+              <div class="ts-file-summary">
+                <div class="ts-thumb-wrap">
+                  <img id="ts-thumb" class="ts-thumb" alt="Selected photo thumbnail" />
+                </div>
+                <div class="info-bar ts-file-info">
+                  <div class="info-item">
+                    <span class="info-label">File</span>
+                    <span id="ts-file-name" class="info-value">—</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">Format</span>
+                    <span id="ts-format" class="info-value">—</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">Size</span>
+                    <span id="ts-file-size" class="info-value">—</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">Camera Info</span>
+                    <span id="ts-camera-status" class="info-value">—</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="ts-notice" class="ts-notice" role="note" hidden></div>
+
+              <div class="ts-table-wrap">
+                <table class="ts-table" aria-label="Detected metadata entries">
+                  <thead>
+                    <tr>
+                      <th>Tag / Segment</th>
+                      <th>Category</th>
+                      <th>Details</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ts-tags-body">
+                    <tr>
+                      <td colspan="4" class="ts-empty-cell">No file loaded yet.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: Cleaning Options Panel -->
+        <aside class="panel tool-inspector" aria-label="Cleaning options">
+          <div class="panel-header">
+            <h2 class="panel-title">Cleaning Options</h2>
+          </div>
+
+          <div class="inspector-body">
+            <div class="field-group">
+              <span class="field-label">Tags to Remove</span>
+
+              <label class="check-row" for="ts-opt-dst">
+                <input id="ts-opt-dst" class="check-input" type="checkbox" checked />
+                <span class="check-text">
+                  <span class="check-title">DigitalSourceType</span>
+                  <span class="check-desc">AI-edit IPTC values inside XMP metadata</span>
+                </span>
+              </label>
+
+              <label class="check-row" for="ts-opt-c2pa">
+                <input id="ts-opt-c2pa" class="check-input" type="checkbox" checked />
+                <span class="check-text">
+                  <span class="check-title">C2PA manifest</span>
+                  <span class="check-desc">JUMBF / caBX credential blocks marked AI</span>
+                </span>
+              </label>
+
+              <label class="check-row" for="ts-opt-prov">
+                <input id="ts-opt-prov" class="check-input" type="checkbox" checked />
+                <span class="check-text">
+                  <span class="check-title">dcterms:provenance</span>
+                  <span class="check-desc">Links to cloud credentials on AI-marked files</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="inspector-divider"></div>
+
+            <div class="field-group">
+              <span class="field-label">Safety</span>
+
+              <label class="check-row" for="ts-opt-protect-ai">
+                <input id="ts-opt-protect-ai" class="check-input" type="checkbox" checked />
+                <span class="check-text">
+                  <span class="check-title">Skip fully AI-made files</span>
+                  <span class="check-desc">Refuse cleaning if no camera EXIF exists or image is marked fully AI-generated</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="inspector-divider"></div>
+
+            <div class="output-summary">
+              <div class="summary-row">
+                <span class="info-label">Entries Found</span>
+                <span id="ts-sum-found" class="info-value">—</span>
+              </div>
+              <div class="summary-row">
+                <span class="info-label">Will Remove</span>
+                <span id="ts-sum-remove" class="info-value">—</span>
+              </div>
+              <div class="summary-row">
+                <span class="info-label">Kept Intact</span>
+                <span id="ts-sum-kept" class="info-value">—</span>
+              </div>
+              <div class="summary-row">
+                <span class="info-label">Re-encoding</span>
+                <span class="info-value">None (byte-safe)</span>
+              </div>
+            </div>
+
+            <button id="ts-clean-btn" class="btn btn-primary full-width" type="button" disabled>
+              Download Cleaned Copy
+            </button>
+            <button id="ts-report-btn" class="btn full-width" type="button" disabled>
+              Download Removal Report (.json)
+            </button>
+            <p id="ts-status" class="status-text" role="status" aria-live="polite"></p>
+
+            <div class="inspector-divider"></div>
+
+            <div class="ts-limits">
+              <p><strong>Kept intact:</strong> Camera EXIF, color profiles, copyright, captions, XMP stamp, and editor history. No TagSweep signature is added.</p>
+              <p><strong>Cannot remove:</strong> Invisible pixel watermarks (such as SynthID). Web downloads receive today's file date.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="../../app.js"></script>
+  <script src="tagsweep.js"></script>
+</body>
+</html>
+

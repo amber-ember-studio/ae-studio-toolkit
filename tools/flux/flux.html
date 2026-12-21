@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AE Flux — AE-studio toolkit</title>
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body data-root="../../" data-tool-id="flux">
+  <!-- Compact Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="sidebar-toggle" class="icon-btn mobile-only" aria-label="Toggle navigation" title="Toggle sidebar">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a href="../../index.html" class="brand">
+        <span class="brand-badge">AE</span>
+        <span class="brand-title">AE-studio toolkit</span>
+      </a>
+    </div>
+
+    <!-- Settings button is injected automatically by app.js -->
+    <div class="topbar-right"></div>
+  </header>
+
+  <!-- Desktop App Shell -->
+  <div class="app-shell">
+    <!-- Fixed Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <div class="nav-group">
+          <div class="nav-group-label">Workspace</div>
+          <a href="../../index.html" class="nav-item">
+            <svg class="nav-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Studio</span>
+          </a>
+        </div>
+
+        <div class="nav-group" id="sidebar-tools-group">
+          <div class="nav-group-label">All Tools</div>
+          <div id="sidebar-tools-list"></div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>Local-only • No uploads</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <div class="workspace-header">
+        <div>
+          <h1 class="page-title">AE Flux</h1>
+          <p class="page-description">Build classic CSS/SVG gradients or draggable gradient meshes and export clean backgrounds locally.</p>
+        </div>
+      </div>
+
+      <div class="tool-layout">
+        <!-- Left: Live Interactive Gradient Stage -->
+        <section class="panel tool-stage" aria-label="Gradient preview stage">
+          <div class="panel-header">
+            <h2 class="panel-title">Canvas</h2>
+            <div class="fx-header-actions">
+              <button id="fx-guides-btn" class="btn btn-compact" type="button" aria-pressed="true">Hide Guides</button>
+              <button id="fx-randomize-btn" class="btn btn-compact" type="button">Randomize</button>
+            </div>
+          </div>
+
+          <div class="stage-body fx-stage-body">
+            <div id="fx-preview-stage" class="fx-preview-stage">
+              <div id="fx-preview-frame" class="fx-preview-frame">
+                <canvas id="fx-canvas" aria-label="Live gradient preview"></canvas>
+                <canvas id="fx-guide-canvas" class="fx-guide-canvas" aria-label="Interactive gradient handles"></canvas>
+              </div>
+            </div>
+
+            <p id="fx-stage-hint" class="field-hint">Drag on the canvas to aim the gradient angle.</p>
+
+            <!-- Copyable CSS Output (Classic mode only) -->
+            <div id="fx-css-bar" class="fx-css-bar">
+              <div class="fx-css-header">
+                <span class="field-label">CSS</span>
+                <button id="fx-copy-css-btn" class="btn btn-compact" type="button">Copy CSS</button>
+              </div>
+              <code id="fx-css-code" class="fx-css-code"></code>
+            </div>
+
+            <div class="info-bar">
+              <div class="info-item">
+                <span class="info-label">Output Size</span>
+                <span id="fx-info-dims" class="info-value">1920 × 1080 px</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Mode</span>
+                <span id="fx-info-mode" class="info-value">Linear</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Exports</span>
+                <span id="fx-info-export" class="info-value">PNG · JPG · SVG</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: Flux Controls Panel -->
+        <aside class="panel tool-inspector" aria-label="Gradient settings">
+          <div class="panel-header">
+            <h2 class="panel-title">Flux Controls</h2>
+          </div>
+
+          <div class="inspector-body">
+            <!-- Mode Toggle -->
+            <div class="field-group">
+              <span class="field-label">Mode</span>
+              <div class="rz-segmented" role="tablist" aria-label="Gradient mode">
+                <button id="fx-mode-classic-btn" class="rz-seg-btn active" type="button" role="tab" aria-selected="true">Classic</button>
+                <button id="fx-mode-mesh-btn" class="rz-seg-btn" type="button" role="tab" aria-selected="false">Mesh</button>
+              </div>
+            </div>
+
+            <!-- Starter Presets -->
+            <div class="field-group">
+              <span class="field-label">Presets</span>
+              <div id="fx-presets-group" class="rz-chip-row" role="group" aria-label="Gradient presets"></div>
+            </div>
+
+            <div class="inspector-divider"></div>
+
+            <!-- Classic Controls -->
+            <div id="fx-classic-group" class="fx-section">
+              <div class="field-group">
+                <label for="fx-classic-type" class="field-label">Gradient Type</label>
+                <select id="fx-classic-type" class="select-control full-width">
+                  <option value="linear">Linear</option>
+                  <option value="radial">Radial</option>
+                  <option value="conic">Conic</option>
+                </select>
+              </div>
+
+              <div id="fx-angle-group" class="field-group">
+                <div class="field-label-row">
+                  <label for="fx-angle" class="field-label">Angle</label>
+                  <span id="fx-angle-value" class="field-readout">135°</span>
+                </div>
+                <input id="fx-angle" class="range-control" type="range" min="0" max="360" step="1" value="135" />
+                <div id="fx-angle-presets" class="rz-chip-row" role="group" aria-label="Angle presets">
+                  <button type="button" class="rz-chip" data-angle="0">0°</button>
+                  <button type="button" class="rz-chip" data-angle="45">45°</button>
+                  <button type="button" class="rz-chip" data-angle="90">90°</button>
+                  <button type="button" class="rz-chip" data-angle="135">135°</button>
+                  <button type="button" class="rz-chip" data-angle="180">180°</button>
+                  <button type="button" class="rz-chip" data-angle="270">270°</button>
+                </div>
+              </div>
+
+              <div id="fx-center-group" class="field-group" hidden>
+                <div class="field-label-row">
+                  <label for="fx-center-x" class="field-label">Center X</label>
+                  <span id="fx-center-x-value" class="field-readout">50%</span>
+                </div>
+                <input id="fx-center-x" class="range-control" type="range" min="0" max="100" step="1" value="50" />
+
+                <div class="field-label-row">
+                  <label for="fx-center-y" class="field-label">Center Y</label>
+                  <span id="fx-center-y-value" class="field-readout">50%</span>
+                </div>
+                <input id="fx-center-y" class="range-control" type="range" min="0" max="100" step="1" value="50" />
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <span class="field-label">Color Stops</span>
+                  <div class="fx-inline-btns">
+                    <button id="fx-reverse-stops-btn" class="btn btn-compact" type="button">Reverse</button>
+                    <button id="fx-add-stop-btn" class="btn btn-compact" type="button">+ Stop</button>
+                  </div>
+                </div>
+                <div id="fx-stops-list" class="fx-stops-list"></div>
+              </div>
+            </div>
+
+            <!-- Mesh Controls -->
+            <div id="fx-mesh-group" class="fx-section" hidden>
+              <div class="rz-dims-grid">
+                <div class="field-group">
+                  <label for="fx-mesh-rows" class="field-label">Rows</label>
+                  <select id="fx-mesh-rows" class="select-control full-width">
+                    <option value="2">2</option>
+                    <option value="3" selected>3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="fx-mesh-cols" class="field-label">Columns</label>
+                  <select id="fx-mesh-cols" class="select-control full-width">
+                    <option value="2">2</option>
+                    <option value="3" selected>3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label for="fx-mesh-blend" class="field-label">Blend Softness</label>
+                  <span id="fx-mesh-blend-value" class="field-readout">50%</span>
+                </div>
+                <input id="fx-mesh-blend" class="range-control" type="range" min="0" max="100" step="1" value="50" />
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <span class="field-label">Selected Node</span>
+                  <span id="fx-node-label" class="field-readout">Row 2, Col 2</span>
+                </div>
+                <div class="color-row">
+                  <input id="fx-node-color" class="color-input" type="color" value="#7b61ff" aria-label="Selected mesh node color" />
+                  <span id="fx-node-hex" class="field-readout">#7B61FF</span>
+                </div>
+              </div>
+
+              <button id="fx-reset-grid-btn" class="btn btn-compact full-width" type="button">Reset Node Positions</button>
+            </div>
+
+            <div class="inspector-divider"></div>
+
+            <!-- Texture / Grain -->
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="fx-grain" class="field-label">Grain / Noise</label>
+                <span id="fx-grain-value" class="field-readout">0%</span>
+              </div>
+              <input id="fx-grain" class="range-control" type="range" min="0" max="30" step="1" value="0" />
+              <p class="field-hint">Subtle grain helps reduce color banding on PNG/JPG exports.</p>
+            </div>
+
+            <div class="inspector-divider"></div>
+
+            <!-- Export Settings -->
+            <div class="field-group">
+              <span class="field-label">Output Dimensions (px)</span>
+              <div class="rz-dims-grid">
+                <input id="fx-out-w" class="text-input" type="number" min="16" max="8000" step="1" value="1920" aria-label="Export width in pixels" />
+                <input id="fx-out-h" class="text-input" type="number" min="16" max="8000" step="1" value="1080" aria-label="Export height in pixels" />
+              </div>
+              <div id="fx-size-presets" class="rz-chip-row" role="group" aria-label="Export size presets">
+                <button type="button" class="rz-chip active" data-w="1920" data-h="1080">1080p</button>
+                <button type="button" class="rz-chip" data-w="3840" data-h="2160">4K</button>
+                <button type="button" class="rz-chip" data-w="1080" data-h="1080">1:1</button>
+                <button type="button" class="rz-chip" data-w="1080" data-h="1920">9:16</button>
+                <button type="button" class="rz-chip" data-w="1200" data-h="630">Banner</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="fx-format" class="field-label">Export Format</label>
+              <select id="fx-format" class="select-control full-width"></select>
+              <p id="fx-format-hint" class="field-hint"></p>
+            </div>
+
+            <div id="fx-quality-group" class="field-group" hidden>
+              <div class="field-label-row">
+                <label for="fx-quality" class="field-label">JPG Quality</label>
+                <span id="fx-quality-value" class="field-readout">92%</span>
+              </div>
+              <input id="fx-quality" class="range-control" type="range" min="10" max="100" step="1" value="92" />
+            </div>
+
+            <button id="fx-download-btn" class="btn btn-primary full-width" type="button">
+              Download PNG
+            </button>
+            <p id="fx-status" class="status-text" role="status" aria-live="polite"></p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="../../app.js"></script>
+  <script src="flux.js"></script>
+</body>
+</html>
