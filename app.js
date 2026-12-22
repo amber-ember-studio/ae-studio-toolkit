@@ -41,6 +41,30 @@ const TOOLS = [
     path: "tools/flux/flux.html",
     icon: "", // Later set to: "assets/icons/flux.svg"
   },
+  {
+    id: "wfx",
+    name: "AE WFX",
+    badge: "Wf",
+    desc: "Place editable effect windows over images with blur, frost, invert, B&W, grayscale, and colour shift.",
+    path: "tools/wfx/wfx.html",
+    icon: "", // Later set to: "assets/icons/wfx.svg"
+  },
+  {
+    id: "colourlab",
+    name: "AE Colour Lab",
+    badge: "Cl",
+    desc: "Extract dominant colour palettes from any image with HEX, RGB, HSL copy and PNG/JPEG/SVG export.",
+    path: "tools/colourlab/colourlab.html",
+    icon: "", // Later set to: "assets/icons/colourlab.svg"
+  },
+  {
+    id: "colourforge",
+    name: "AE Colour Forge",
+    badge: "Cf",
+    desc: "Build custom palettes with an interactive colour wheel and harmonies.",
+    path: "tools/colourforge/colourforge.html",
+    icon: "", // Later set to: "assets/icons/colourforge.svg"
+  },
 ];
 
 // ===== Storage Keys & Defaults =====
@@ -680,6 +704,63 @@ const HELP_CONTENT = {
       { keys: ["?"], desc: "Open Help (outside text inputs)" },
       { keys: ["Esc"], desc: "Close Help, Settings, or mobile sidebar" },
     ],
+  },
+  wfx: {
+    label: "AE WFX",
+    title: "AE WFX — Window Effects",
+    about:
+      "A local, non-destructive image editor that lets you place editable effect windows over an image. Effects apply only inside each window shape and export at your image's full original resolution.",
+    capabilities: [
+      "Drag effects from the right-side library directly onto the image.",
+      "6 built-in effects: Blur, Frosted Glass, Invert Colours, Black & White, Grayscale, and Colour Shift.",
+      "Move, resize, duplicate, delete, show/hide, and reorder overlapping windows.",
+      "Independent corner radius and feathering (soft edges) per window.",
+      "Exports at full original resolution as PNG, JPG, or WebP.",
+    ],
+    steps: [
+      "Drop or click to upload an image.",
+      "Drag an effect card from the right panel onto the image (or click it to add one centered).",
+      "Drag windows to move them, drag the corner handles to resize, and tweak settings in the right panel.",
+      "Choose PNG, JPG, or WebP and click Export Image.",
+    ],
+    shortcuts: [
+      { keys: ["V"], desc: "Selection tool" },
+      { keys: ["Ctrl", "Z"], desc: "Undo (Cmd + Z on Mac)" },
+      { keys: ["Ctrl", "Shift", "Z"], desc: "Redo" },
+      { keys: ["Ctrl", "C"], desc: "Copy selected window" },
+      { keys: ["Ctrl", "V"], desc: "Paste copied window" },
+      { keys: ["Del"], desc: "Delete selected window" },
+      { keys: ["?"], desc: "Open Help" },
+    ],
+  },
+  colourlab: {
+    label: "AE Colour Lab",
+    title: "AE Colour Lab — Colour Palette Extractor",
+    about:
+      "A fast, local-only colour extractor that identifies the most dominant colours in any uploaded image and displays them as a clean, exportable palette. Runs entirely in your browser with no uploads.",
+    capabilities: [
+      "Accepts PNG, JPG, JPEG, WebP, and SVG images via drag-and-drop or file browser.",
+      "Extracts between 2 and 20 dominant colours with automatic near-duplicate merging.",
+      "Updates the palette live as you drag the colour count slider.",
+      "Displays HEX, RGB, and HSL values under each colour circle with one-click copy buttons.",
+      "Exports clean, high-resolution palette sheets as PNG, JPEG, or vector SVG.",
+    ],
+    steps: [
+      "Drop an image into the preview box or click to browse your device.",
+      "Adjust the Number of Colours slider (2–20) to update the palette automatically.",
+      "Click any Copy button next to HEX, RGB, or HSL to copy that value.",
+      "Choose PNG, JPEG, or SVG and click Export Palette.",
+    ],
+    shortcuts: [
+      { keys: ["Enter"], desc: "Browse for an image (when dropzone is focused)" },
+      { keys: ["Space"], desc: "Browse for an image (when dropzone is focused)" },
+      { keys: ["?"], desc: "Open Help" },
+      { keys: ["Esc"], desc: "Close Help, Settings, or mobile sidebar" },
+    ],
+  },
+  colourforge: {
+    title: "AE Colour Forge",
+    text: "Click or drag points on the wheel to shape a palette, pick a harmony preset or Free Colour mode, toggle Linked to move colours together or save your own arrangement, adjust Saturation and Lightness/Brightness sliders, enter HEX or RGB values directly, or export as PNG, JPEG, SVG, or Adobe ASE swatches.",
   },
 };
 

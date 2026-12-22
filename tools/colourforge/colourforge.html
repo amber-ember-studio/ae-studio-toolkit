@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AE Colour Forge — AE-studio toolkit</title>
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body data-root="../../" data-tool-id="colourforge">
+  <!-- Compact Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="sidebar-toggle" class="icon-btn mobile-only" aria-label="Toggle navigation" title="Toggle sidebar">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a href="../../index.html" class="brand">
+        <span class="brand-badge">AE</span>
+        <span class="brand-title">AE-studio toolkit</span>
+      </a>
+    </div>
+
+    <div class="topbar-right">
+      <button id="settings-btn" class="icon-btn" type="button" aria-label="Open settings" title="Settings">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Fixed Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <div class="nav-group">
+          <div class="nav-group-label">Workspace</div>
+          <a href="../../index.html" class="nav-item">
+            <svg class="nav-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Studio</span>
+          </a>
+        </div>
+
+        <div class="nav-group" id="sidebar-tools-group">
+          <div class="nav-group-label">All Tools</div>
+          <div id="sidebar-tools-list"></div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>Local-only • No uploads</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <div class="workspace-header">
+        <div>
+          <h1 class="page-title">AE Colour Forge</h1>
+          <p class="page-description">Build custom colour palettes with an interactive wheel, harmony presets, and manual controls.</p>
+        </div>
+        <div class="cf-header-actions">
+          <button id="cf-random-btn" class="btn" type="button">Randomise</button>
+        </div>
+      </div>
+
+      <!-- Three-Column Top Workspace: Wheel | Controls & Harmony | Preview Blocks -->
+      <section class="cf-top-grid">
+        <!-- Area 1 (Left): Interactive Colour Wheel -->
+        <div class="panel cf-wheel-panel">
+          <div class="panel-header">
+            <span class="panel-title">Colour Wheel</span>
+            <button id="cf-center-toggle" class="btn cf-btn-compact" type="button" title="Switch between white-centred and dark-centred wheel">
+              Dark Centre
+            </button>
+          </div>
+          <div class="cf-wheel-body">
+            <div id="cf-wheel-wrap" class="cf-wheel-wrap">
+              <canvas id="cf-wheel-canvas" width="320" height="320" aria-label="Interactive colour wheel"></canvas>
+              <svg id="cf-wheel-overlay" class="cf-wheel-overlay" viewBox="0 0 320 320" aria-label="Colour handles"></svg>
+            </div>
+            <div class="cf-wheel-actions">
+              <button id="cf-add-btn" class="btn cf-btn-compact" type="button">+ Add Colour</button>
+              <button id="cf-remove-btn" class="btn cf-btn-compact cf-danger-btn" type="button">Remove Selected</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Area 2 (Beside the Wheel): Adjustments, Harmony, Linking, Manual Input & Export -->
+        <div class="panel cf-controls-panel">
+          <div class="panel-header">
+            <span class="panel-title">Harmony and Adjustments</span>
+            <span class="panel-meta" id="cf-count-meta">3 colours</span>
+          </div>
+
+          <div class="inspector-body">
+            <!-- Harmony Preset + Link Toggle -->
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="cf-harmony-select" class="field-label">Harmony Preset</label>
+                <button id="cf-link-btn" class="cf-link-btn active" type="button" aria-pressed="true" title="Link or unlink colours">
+                  Linked: On
+                </button>
+              </div>
+              <select id="cf-harmony-select" class="select-control full-width"></select>
+              <span class="field-hint" id="cf-link-hint">Moving one colour shifts all others together.</span>
+            </div>
+
+            <div class="inspector-divider"></div>
+
+            <!-- Wheel Range & Colour Sliders -->
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="cf-sat-slider" class="field-label">Saturation</label>
+                <span class="field-readout" id="cf-sat-val">100%</span>
+              </div>
+              <input id="cf-sat-slider" class="range-control" type="range" min="0" max="100" step="1" value="100" />
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="cf-light-slider" class="field-label">Lightness / Brightness</label>
+                <span class="field-readout" id="cf-light-val">100%</span>
+              </div>
+              <input id="cf-light-slider" class="range-control" type="range" min="0" max="100" step="1" value="100" />
+            </div>
+
+            <div class="inspector-divider"></div>
+
+            <!-- Manual Colour Input (Selected Colour) -->
+            <div class="field-group">
+              <div class="field-label-row">
+                <span class="field-label">Selected Colour</span>
+                <span class="cf-selected-chip">
+                  <span id="cf-selected-swatch" class="cf-selected-dot"></span>
+                  <span id="cf-selected-label" class="field-readout">#1</span>
+                </span>
+              </div>
+
+              <div class="cf-manual-grid">
+                <label class="cf-input-wrap">
+                  <span class="field-hint">HEX</span>
+                  <input id="cf-hex-input" class="text-input" type="text" placeholder="#4B9FE8" spellcheck="false" autocomplete="off" />
+                </label>
+                <label class="cf-input-wrap">
+                  <span class="field-hint">RGB</span>
+                  <input id="cf-rgb-input" class="text-input" type="text" placeholder="75, 159, 232" spellcheck="false" autocomplete="off" />
+                </label>
+              </div>
+            </div>
+
+            <div class="inspector-divider"></div>
+
+            <!-- Export Controls -->
+            <div class="cf-export-row">
+              <select id="cf-export-format" class="select-control">
+                <option value="png">PNG (Palette)</option>
+                <option value="jpeg">JPEG (Palette)</option>
+                <option value="svg">SVG (Palette)</option>
+                <option value="ase">Adobe ASE (Swatches)</option>
+              </select>
+              <button id="cf-export-btn" class="btn btn-primary" type="button">Export</button>
+            </div>
+
+            <div id="cf-status" class="status-text" role="status"></div>
+          </div>
+        </div>
+
+        <!-- Area 3 (Right): Minimal Rectangular Colour Blocks Preview -->
+        <div class="panel cf-preview-panel">
+          <div class="cf-preview-blocks" id="cf-preview-blocks" aria-label="Colour blocks preview"></div>
+        </div>
+      </section>
+
+      <!-- Below the Wheel: Palette Display (AE Colour Lab style) -->
+      <section class="panel cf-palette-panel" aria-label="Generated colour palette">
+        <div class="panel-header">
+          <span class="panel-title">Generated Palette</span>
+          <span class="panel-meta">Click a circle to select it on the wheel</span>
+        </div>
+        <div class="stage-body">
+          <div id="cf-palette-grid" class="cl-palette-grid" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../../app.js"></script>
+  <script src="colourforge.js"></script>
+</body>
+</html>

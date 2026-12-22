@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AE WFX — AE-studio toolkit</title>
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body data-root="../../" data-tool-id="wfx">
+  <!-- Compact Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="sidebar-toggle" class="icon-btn mobile-only" aria-label="Toggle navigation" title="Toggle sidebar">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a href="../../index.html" class="brand">
+        <span class="brand-badge">AE</span>
+        <span class="brand-title">AE-studio toolkit</span>
+      </a>
+    </div>
+
+    <div class="topbar-right">
+      <button id="wfx-undo-btn" class="icon-btn" type="button" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 14L4 9l5-5"></path>
+          <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path>
+        </svg>
+      </button>
+      <button id="wfx-redo-btn" class="icon-btn" type="button" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 14l5-5-5-5"></path>
+          <path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"></path>
+        </svg>
+      </button>
+      <button id="settings-btn" class="icon-btn" type="button" aria-label="Open settings" title="Settings">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Fixed Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <div class="nav-group">
+          <div class="nav-group-label">Workspace</div>
+          <a href="../../index.html" class="nav-item">
+            <svg class="nav-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Studio</span>
+          </a>
+        </div>
+
+        <div class="nav-group" id="sidebar-tools-group">
+          <div class="nav-group-label">All Tools</div>
+          <div id="sidebar-tools-list"></div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>Local-only • No uploads</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace wfx-workspace">
+      <div class="workspace-header">
+        <div>
+          <h1 class="page-title">AE WFX</h1>
+          <p class="page-description">Drag effects onto your image to create editable effect windows.</p>
+        </div>
+        <div class="wfx-header-actions">
+          <button id="wfx-change-btn" class="btn" type="button" hidden>Change Image</button>
+          <button id="wfx-clear-btn" class="btn" type="button" hidden>Clear</button>
+        </div>
+      </div>
+
+      <div class="tool-layout wfx-layout">
+        <!-- Main Image Stage -->
+        <section class="panel tool-stage">
+          <div class="panel-header">
+        <div class="wfx-toolbar-left"></div>
+            <span class="panel-title">Canvas</span>
+            <div class="wfx-tool-group" role="toolbar" aria-label="Shape tools">
+                <button id="wfx-tool-select" class="wfx-tool-btn active" type="button" title="Selection Tool (V)">V · Select</button>
+                <button id="wfx-tool-direct" class="wfx-tool-btn" type="button" title="Direct Selection Tool (A)">A · Nodes</button>
+                <button id="wfx-tool-pen" class="wfx-tool-btn" type="button" title="Pen Tool (P)">P · Pen</button>
+            </div>
+        </div>
+        <span class="panel-meta" id="wfx-canvas-meta">No image loaded</span>
+          </div>
+
+          <div class="stage-body">
+            <!-- Upload Dropzone -->
+            <div id="wfx-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload an image">
+              <svg class="dropzone-icon" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <path d="M21 15l-5-5L5 21"></path>
+              </svg>
+              <div class="dropzone-title">Drop an image here, or click to browse</div>
+              <div class="dropzone-hint">Supports PNG, JPG, WebP, GIF, and BMP · Stays 100% local</div>
+            </div>
+            <input id="wfx-file-input" type="file" accept="image/*" hidden />
+
+            <!-- Interactive Editor Stage -->
+            <div id="wfx-stage-area" class="wfx-stage-area" hidden>
+              <div id="wfx-canvas-wrap" class="wfx-canvas-wrap">
+                <div id="wfx-canvas-box" class="wfx-canvas-box">
+                  <canvas id="wfx-canvas"></canvas>
+                  <svg id="wfx-overlay" class="wfx-overlay" aria-label="Effect windows overlay"></svg>
+                </div>
+              </div>
+
+              <div class="info-bar">
+                <div class="info-item">
+                  <span class="info-label">File</span>
+                  <span class="info-value" id="wfx-info-name">—</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Resolution</span>
+                  <span class="info-value" id="wfx-info-dims">—</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Windows</span>
+                  <span class="info-value" id="wfx-info-count">0</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Hint</span>
+                  <span class="info-value">Drag effect onto image</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Sidebar: Effects Library + Window Properties + Export -->
+        <aside class="panel tool-inspector wfx-inspector">
+          <div class="panel-header">
+            <span class="panel-title">Effects & Properties</span>
+          </div>
+
+          <div class="inspector-body">
+            <!-- Effects Library -->
+            <div class="field-group">
+              <div class="field-label-row">
+                <span class="field-label">Effects Library</span>
+                <span class="field-hint">Drag or click</span>
+              </div>
+              <div id="wfx-effects-grid" class="wfx-effects-grid"></div>
+            </div>
+
+            <div class="inspector-divider"></div>
+
+            <!-- Selected Window Settings -->
+            <div id="wfx-props-empty" class="wfx-empty-note">
+              Select a window on the image (or add an effect above) to edit its settings.
+            </div>
+
+            <div id="wfx-props-panel" class="wfx-props-panel" hidden>
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label for="wfx-effect-select" class="field-label">Effect Type</label>
+                  <button id="wfx-vis-btn" class="btn btn-compact" type="button">Hide</button>
+                </div>
+                <select id="wfx-effect-select" class="select-control full-width"></select>
+              </div>
+
+              <!-- Dynamic effect-specific sliders go here -->
+              <div id="wfx-effect-controls" class="wfx-effect-controls"></div>
+
+              <div class="inspector-divider"></div>
+
+              <!-- Edge & Shape Controls -->
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label for="wfx-feather" class="field-label">Feather (Soft Edge)</label>
+                  <span class="field-readout" id="wfx-feather-val">0 px</span>
+                </div>
+                <input id="wfx-feather" class="range-control" type="range" min="0" max="80" step="1" value="0" />
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label for="wfx-radius-all" class="field-label">Corner Radius</label>
+                  <span class="field-readout" id="wfx-radius-all-val">16 px</span>
+                </div>
+                <input id="wfx-radius-all" class="range-control" type="range" min="0" max="200" step="1" value="16" />
+                <div class="wfx-corners-grid">
+                  <label class="wfx-corner-field">
+                    <span>TL</span>
+                    <input id="wfx-r-tl" class="text-input" type="number" min="0" max="500" />
+                  </label>
+                  <label class="wfx-corner-field">
+                    <span>TR</span>
+                    <input id="wfx-r-tr" class="text-input" type="number" min="0" max="500" />
+                  </label>
+                  <label class="wfx-corner-field">
+                    <span>BR</span>
+                    <input id="wfx-r-br" class="text-input" type="number" min="0" max="500" />
+                  </label>
+                  <label class="wfx-corner-field">
+                    <span>BL</span>
+                    <input id="wfx-r-bl" class="text-input" type="number" min="0" max="500" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="wfx-action-row">
+                <button id="wfx-dup-btn" class="btn btn-compact" type="button">Duplicate</button>
+                <button id="wfx-up-btn" class="btn btn-compact" type="button">Layer Up</button>
+                <button id="wfx-down-btn" class="btn btn-compact" type="button">Layer Down</button>
+                <button id="wfx-del-btn" class="btn btn-compact wfx-danger-btn" type="button">Delete</button>
+              </div>
+            </div>
+
+            <div class="inspector-divider"></div>
+
+            <!-- Window Stack List -->
+            <div class="field-group">
+              <div class="field-label-row">
+                <span class="field-label">Windows</span>
+                <span class="field-hint" id="wfx-layers-meta">0 layers</span>
+              </div>
+              <div id="wfx-layers-list" class="wfx-layers-list"></div>
+            </div>
+
+            <div class="inspector-divider"></div>
+
+            <!-- Export Controls -->
+            <div class="field-group">
+              <label for="wfx-export-format" class="field-label">Export Format</label>
+              <select id="wfx-export-format" class="select-control full-width">
+                <option value="image/png">PNG (Lossless)</option>
+                <option value="image/jpeg">JPG</option>
+                <option value="image/webp">WebP</option>
+              </select>
+            </div>
+
+            <div id="wfx-quality-group" class="field-group" hidden>
+              <div class="field-label-row">
+                <label for="wfx-export-quality" class="field-label">Quality</label>
+                <span class="field-readout" id="wfx-export-quality-val">92%</span>
+              </div>
+              <input id="wfx-export-quality" class="range-control" type="range" min="10" max="100" step="1" value="92" />
+            </div>
+
+            <button id="wfx-export-btn" class="btn btn-primary full-width" type="button" disabled>
+              Export Image (Full Res)
+            </button>
+            <div id="wfx-status" class="status-text" role="status"></div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="../../app.js"></script>
+  <script src="wfx.js"></script>
+</body>
+</html>
