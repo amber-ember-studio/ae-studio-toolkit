@@ -65,6 +65,14 @@ const TOOLS = [
     path: "tools/colourforge/colourforge.html",
     icon: "", // Later set to: "assets/icons/colourforge.svg"
   },
+  {
+    id: "luma",
+    name: "AE Luma",
+    badge: "Lu",
+    desc: "Check WCAG 2.2 colour contrast from images, live text previews, and multi-colour palettes.",
+    path: "tools/luma/luma.html",
+    icon: "", // Later set to: "assets/icons/luma.svg"
+  },
 ];
 
 // ===== Storage Keys & Defaults =====
@@ -761,6 +769,10 @@ const HELP_CONTENT = {
   colourforge: {
     title: "AE Colour Forge",
     text: "Click or drag points on the wheel to shape a palette, pick a harmony preset or Free Colour mode, toggle Linked to move colours together or save your own arrangement, adjust Saturation and Lightness/Brightness sliders, enter HEX or RGB values directly, or export as PNG, JPEG, SVG, or Adobe ASE swatches.",
+  },
+  luma: {
+    title: "AE Luma",
+    text: "Use Image Checker to drop a PNG, JPG, JPEG, or WEBP image, drag Point 1 and Point 2 onto any pixels, assign roles such as Heading, Normal text, UI element, or Background, or enter HEX/RGB values manually. Use Palette Checker to compare every unique pair in a multi-colour palette against WCAG 2.2 AA and AAA rules.",
   },
 };
 
